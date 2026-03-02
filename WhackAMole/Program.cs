@@ -1,3 +1,10 @@
+/*
+ * Moses Muamba-Nzambi
+ * CST - 250
+ * 03/01/2026
+ * Whack-A-Mole
+ */
+
 namespace WhackAMole
 {
     internal static class Program
