@@ -13,6 +13,9 @@ namespace WhackAMole
 {
     public partial class FrmStopwatch : Form
     {
+        // Class level variable to hold the timers time
+        TimeSpan timeElapsed = new TimeSpan();
+
         public FrmStopwatch()
         {
             InitializeComponent();
@@ -22,8 +25,6 @@ namespace WhackAMole
         /// Click Event Handler for btnStart
         /// Starts the timer
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void BtnStartClickEH(object sender, EventArgs e)
         {
             // Start the timer
@@ -34,12 +35,42 @@ namespace WhackAMole
         /// Click Event Handler for btnStop
         /// Stops the timer
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void BtnStopClickEH(object sender, EventArgs e)
         {
             // Stop the timer
             tmrStopwatch.Stop();
+        }
+
+        /// <summary>
+        /// Tick Event Handler for tmrStopwatch
+        /// Updates the timeElapsed variable and the label
+        /// </summary>
+        private void TmrStopwatchTickEH(object sender, EventArgs e)
+        {
+            // Get the interval from tmrStopwatch
+            int interval = tmrStopwatch.Interval;
+
+            // Add the timer interval to timeElapsed
+            timeElapsed = timeElapsed.Add(TimeSpan.FromMilliseconds(interval));
+
+            // Show the timeElapsed on the label
+            lblTimeElapsed.Text = timeElapsed.ToString();
+        }
+
+        /// <summary>
+        /// Click Event Handler for btnReset
+        /// Reset the timer and related variables
+        /// </summary>
+        private void BtnResetClickEH(object sender, EventArgs e)
+        {
+            // Stop the timer
+            tmrStopwatch.Stop();
+
+            // Reset elapsed time
+            timeElapsed = new TimeSpan();
+
+            // Show the reset time on the label
+            lblTimeElapsed.Text = timeElapsed.ToString();
         }
     }
 }
