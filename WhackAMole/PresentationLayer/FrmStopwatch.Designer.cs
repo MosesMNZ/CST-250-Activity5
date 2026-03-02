@@ -34,12 +34,13 @@
             btnStop = new Button();
             btnReset = new Button();
             tmrStopwatch = new System.Windows.Forms.Timer(components);
+            btnTarget = new Button();
             SuspendLayout();
             // 
             // lblTimeElapsed
             // 
             lblTimeElapsed.AutoSize = true;
-            lblTimeElapsed.Location = new Point(112, 62);
+            lblTimeElapsed.Location = new Point(12, 9);
             lblTimeElapsed.Name = "lblTimeElapsed";
             lblTimeElapsed.Size = new Size(59, 25);
             lblTimeElapsed.TabIndex = 0;
@@ -47,41 +48,55 @@
             // 
             // btnStart
             // 
-            btnStart.Location = new Point(84, 117);
+            btnStart.Location = new Point(12, 329);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(112, 34);
             btnStart.TabIndex = 1;
             btnStart.Text = "Start";
             btnStart.UseVisualStyleBackColor = true;
+            btnStart.Click += BtnStartClickEH;
             // 
             // btnStop
             // 
-            btnStop.Location = new Point(84, 170);
+            btnStop.Location = new Point(155, 329);
             btnStop.Name = "btnStop";
             btnStop.Size = new Size(112, 34);
             btnStop.TabIndex = 2;
             btnStop.Text = "Stop";
             btnStop.UseVisualStyleBackColor = true;
+            btnStop.Click += BtnStopClickEH;
             // 
             // btnReset
             // 
-            btnReset.Location = new Point(84, 223);
+            btnReset.Location = new Point(304, 329);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(112, 34);
             btnReset.TabIndex = 3;
             btnReset.Text = "Reset";
             btnReset.UseVisualStyleBackColor = true;
+            btnReset.Click += BtnResetClickEH;
             // 
             // tmrStopwatch
             // 
             tmrStopwatch.Enabled = true;
             tmrStopwatch.Interval = 1000;
+            tmrStopwatch.Tick += TmrStopwatchTickEH;
+            // 
+            // btnTarget
+            // 
+            btnTarget.Location = new Point(155, 156);
+            btnTarget.Name = "btnTarget";
+            btnTarget.Size = new Size(112, 34);
+            btnTarget.TabIndex = 4;
+            btnTarget.Text = "Target";
+            btnTarget.UseVisualStyleBackColor = true;
             // 
             // FrmStopwatch
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(311, 450);
+            ClientSize = new Size(574, 450);
+            Controls.Add(btnTarget);
             Controls.Add(btnReset);
             Controls.Add(btnStop);
             Controls.Add(btnStart);
@@ -99,5 +114,6 @@
         private Button btnStop;
         private Button btnReset;
         private System.Windows.Forms.Timer tmrStopwatch;
+        private Button btnTarget;
     }
 }
